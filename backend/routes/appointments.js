@@ -80,7 +80,7 @@ router.get('/availability', async (req, res) => {
 
 router.get('/', async (req, res) => {
   const date = req.query.date;
-  try {
+  try { 
     const appointments = await getAppointments(req.user.id, date ? { fecha: date } : {});
     res.json(appointments);
   } catch (error) {
