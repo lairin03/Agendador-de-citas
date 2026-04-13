@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración - Manicurista</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="header-content">
+      <div class="header-title">
+        <i class="fas fa-sparkles"></i>
+        <span>Panel Administrativo</span>
+      </div>
+      <button id="logout-btn" class="btn-logout">
+        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+      </button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <!-- Sección Link de Reserva -->
+    <section class="booking-link-card">
+      <div class="booking-link-content">
+        <div class="booking-icon">
+          <i class="fas fa-link"></i>
+        </div>
+        <div>
+          <h2>Comparte tu enlace</h2>
+          <p>Envía este link a tus clientas para que reserven directamente</p>
+          <div class="link-input-group">
+            <input type="text" id="booking-link" readonly placeholder="Cargando..." />
+            <button id="copy-link-btn" class="btn-copy">
+              <i class="fas fa-copy"></i> Copiar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Principal -->
+    <div class="admin-grid">
+      <!-- Sección Citas -->
+      <section class="card-section appointments-section">
+        <div class="card-header">
+          <div class="card-title">
+            <i class="fas fa-calendar-alt"></i>
+            <h2>Mis Citas</h2>
+          </div>
+          <label class="date-label">
+            <i class="fas fa-calendar-check"></i>
+            <input type="date" id="admin-date" />
+          </label>
+        </div>
+        <div class="card-body">
+          <div id="appointments-list" class="appointments-list"></div>
+        </div>
+      </section>
+
+      <!-- Sección Servicios -->
+      <section class="card-section services-section">
+        <div class="card-header">
+          <div class="card-title">
+            <i class="fas fa-spa"></i>
+            <h2>Servicios</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="service-list" class="service-list"></div>
+          <form id="service-form" class="service-form">
+            <h3><i class="fas fa-plus-circle"></i> Nuevo Servicio</h3>
+            <div class="form-group">
+              <label>
+                Nombre del servicio
+                <input type="text" id="service-name" required placeholder="ej: Manicure Gel" />
+              </label>
+            </div>
+            <div class="form-group-two">
+              <label>
+                Duración (minutos)
+                <input type="number" id="service-duration" required min="15" step="15" value="30" />
+              </label>
+              <label>
+                Descripción
+                <input type="text" id="service-description" placeholder="ej: Con base de color" />
+              </label>
+            </div>
+            <button type="submit" class="btn-save">
+              <i class="fas fa-save"></i> Guardar Servicio
+            </button>
+            <div id="admin-feedback" class="feedback"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Sección Horarios -->
+      <section class="card-section schedule-section">
+        <div class="card-header">
+          <div class="card-title">
+            <i class="fas fa-clock"></i>
+            <h2>Horario Laboral</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="schedule-list" class="schedule-list"></div>
+          <form id="schedule-form" class="schedule-form">
+            <h3><i class="fas fa-plus-circle"></i> Nuevo Horario</h3>
+            
+            <!-- Selector de Días -->
+            <div class="form-group">
+              <label>Días de la semana</label>
+              <div class="days-grid">
+                <label class="day-checkbox">
+                  <input type="checkbox" value="1" class="day-checkbox-input" />
+                  <span class="day-checkbox-label">Lun</span>
+                </label>
+                <label class="day-checkbox">
+                  <input type="checkbox" value="2" class="day-checkbox-input" />
+                  <span class="day-checkbox-label">Mar</span>
+                </label>
+                <label class="day-checkbox">
+                  <input type="checkbox" value="3" class="day-checkbox-input" />
+                  <span class="day-checkbox-label">Mié</span>
+                </label>
+                <label class="day-checkbox">
+                  <input type="checkbox" value="4" class="day-checkbox-input" />
+                  <span class="day-checkbox-label">Jue</span>
+                </label>
+                <label class="day-checkbox">
+                  <input type="checkbox" value="5" class="day-checkbox-input" />
+                  <span class="day-checkbox-label">Vie</span>
+                </label>
+                <label class="day-checkbox">
+                  <input type="checkbox" value="6" class="day-checkbox-input" />
+                  <span class="day-checkbox-label">Sáb</span>
+                </label>
+                <label class="day-checkbox">
+                  <input type="checkbox" value="0" class="day-checkbox-input" />
+                  <span class="day-checkbox-label">Dom</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Opción No Laboro -->
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="no-labor-checkbox" />
+                <span>No laboro estos días</span>
+              </label>
+            </div>
+
+            <!-- Franja 1 -->
+            <div class="franja-section" id="franja-1-section">
+              <div class="franja-header">
+                <h4><i class="fas fa-briefcase"></i> Franja 1</h4>
+              </div>
+              
+              <div class="time-section">
+                <label style="margin-bottom: 0.8rem;">
+                  <strong>Desde</strong>
+                </label>
+                <div class="time-pickers">
+                  <div class="time-picker">
+                    <label>Hora</label>
+                    <select id="schedule-start-hour-1" required>
+                      <option value="">--:--</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                      <option value="10">10</option>
+                      <option value="11">11</option>
+                      <option value="12">12</option>
+                    </select>
+                  </div>
+                  <div class="time-picker">
+                    <label>Minutos</label>
+                    <select id="schedule-start-min-1" required>
+                      <option value="">--</option>
+                      <option value="00">00</option>
+                      <option value="15">15</option>
+                      <option value="30">30</option>
+                      <option value="45">45</option>
+                    </select>
+                  </div>
+                  <div class="time-picker">
+                    <label>AM/PM</label>
+                    <select id="schedule-start-ampm-1" required>
+                      <option value="">--</option>
+                      <option value="AM">AM</option>
+                      <option value="PM">PM</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="time-section">
+                <label style="margin-bottom: 0.8rem;">
+                  <strong>Hasta</strong>
+                </label>
+                <div class="time-pickers">
+                  <div class="time-picker">
+                    <label>Hora</label>
+                    <select id="schedule-end-hour-1" required>
+                      <option value="">--:--</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                      <option value="10">10</option>
+                      <option value="11">11</option>
+                      <option value="12">12</option>
+                    </select>
+                  </div>
+                  <div class="time-picker">
+                    <label>Minutos</label>
+                    <select id="schedule-end-min-1" required>
+                      <option value="">--</option>
+                      <option value="00">00</option>
+                      <option value="15">15</option>
+                      <option value="30">30</option>
+                      <option value="45">45</option>
+                    </select>
+                  </div>
+                  <div class="time-picker">
+                    <label>AM/PM</label>
+                    <select id="schedule-end-ampm-1" required>
+                      <option value="">--</option>
+                      <option value="AM">AM</option>
+                      <option value="PM">PM</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Franja 2 -->
+            <div class="franja-section" id="franja-2-section">
+              <div class="franja-header">
+                <h4><i class="fas fa-briefcase"></i> Franja 2 (Opcional)</h4>
+              </div>
+              
+              <div class="time-section">
+                <label style="margin-bottom: 0.8rem;">
+                  <strong>Desde</strong>
+                </label>
+                <div class="time-pickers">
+                  <div class="time-picker">
+                    <label>Hora</label>
+                    <select id="schedule-start-hour-2">
+                      <option value="">--:--</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                      <option value="10">10</option>
+                      <option value="11">11</option>
+                      <option value="12">12</option>
+                    </select>
+                  </div>
+                  <div class="time-picker">
+                    <label>Minutos</label>
+                    <select id="schedule-start-min-2">
+                      <option value="">--</option>
+                      <option value="00">00</option>
+                      <option value="15">15</option>
+                      <option value="30">30</option>
+                      <option value="45">45</option>
+                    </select>
+                  </div>
+                  <div class="time-picker">
+                    <label>AM/PM</label>
+                    <select id="schedule-start-ampm-2">
+                      <option value="">--</option>
+                      <option value="AM">AM</option>
+                      <option value="PM">PM</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="time-section">
+                <label style="margin-bottom: 0.8rem;">
+                  <strong>Hasta</strong>
+                </label>
+                <div class="time-pickers">
+                  <div class="time-picker">
+                    <label>Hora</label>
+                    <select id="schedule-end-hour-2">
+                      <option value="">--:--</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                      <option value="10">10</option>
+                      <option value="11">11</option>
+                      <option value="12">12</option>
+                    </select>
+                  </div>
+                  <div class="time-picker">
+                    <label>Minutos</label>
+                    <select id="schedule-end-min-2">
+                      <option value="">--</option>
+                      <option value="00">00</option>
+                      <option value="15">15</option>
+                      <option value="30">30</option>
+                      <option value="45">45</option>
+                    </select>
+                  </div>
+                  <div class="time-picker">
+                    <label>AM/PM</label>
+                    <select id="schedule-end-ampm-2">
+                      <option value="">--</option>
+                      <option value="AM">AM</option>
+                      <option value="PM">PM</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-save" id="schedule-save-button">
+              <i class="fas fa-save"></i> Guardar Horario
+            </button>
+            <button type="button" id="cancel-schedule-edit" class="btn-cancel hidden">
+              <i class="fas fa-times"></i> Cancelar Edición
+            </button>
+            <div id="schedule-feedback" class="feedback"></div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
+

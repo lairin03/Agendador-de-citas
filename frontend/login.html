@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Agendador de Citas</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="login-page">
+  <main class="login-container">
+    <!-- Hero Section -->
+    <section class="login-hero">
+      <div class="hero-icon">
+        <i class="fas fa-lock-open"></i>
+      </div>
+      <h1>Administra tus Citas</h1>
+      <p>Accede a tu panel para gestionar horarios, servicios y reservas</p>
+    </section>
+
+    <!-- Login/Register Forms -->
+    <section class="login-forms">
+      <div class="form-card" id="login-card">
+        <div class="form-header">
+          <i class="fas fa-sign-in-alt"></i>
+          <h2>Iniciar Sesión</h2>
+        </div>
+        <form id="login-form">
+          <div class="form-group-login">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="tu@email.com" />
+          </div>
+          <div class="form-group-login">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" required placeholder="Tu contraseña" />
+          </div>
+          <button type="submit" class="btn-login">
+            <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+          </button>
+          <div id="login-feedback" class="feedback-login"></div>
+        </form>
+        <p class="form-toggle">¿No tienes cuenta? <a href="#" id="show-register" class="toggle-link">Regístrate aquí</a></p>
+      </div>
+
+      <div class="form-card" id="register-card" style="display: none;">
+        <div class="form-header">
+          <i class="fas fa-user-plus"></i>
+          <h2>Crear Cuenta</h2>
+        </div>
+        <form id="register-form">
+          <div class="form-group-login">
+            <label for="reg-nombre">Nombre del Negocio</label>
+            <input type="text" id="reg-nombre" required placeholder="Nombre de tu negocio" />
+          </div>
+          <div class="form-group-login">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" required placeholder="tu@email.com" />
+          </div>
+          <div class="form-group-login">
+            <label for="reg-password">Contraseña</label>
+            <input type="password" id="reg-password" required placeholder="Tu contraseña" />
+          </div>
+          <button type="submit" class="btn-login">
+            <i class="fas fa-user-plus"></i> Registrarse
+          </button>
+          <div id="register-feedback" class="feedback-login"></div>
+        </form>
+        <p class="form-toggle">¿Ya tienes cuenta? <a href="#" id="show-login" class="toggle-link">Inicia Sesión</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>

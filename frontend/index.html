@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Agendador de Citas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Reserva en línea</span>
+        <h1 id="hero-title">Agenda tu cita</h1>
+        <p id="hero-description">Elige servicio, fecha y hora disponible. Recibirás un correo con el calendario integrado.</p>
+      </div>
+      <div class="card form-card">
+        <form id="booking-form">
+          <h2>Reservar cita</h2>
+          <label>
+            Nombre
+            <input type="text" name="name" id="name" required placeholder="Tu nombre completo" />
+          </label>
+          <label>
+            Correo electrónico
+            <input type="email" name="email" id="email" required placeholder="cliente@correo.com" />
+          </label>
+          <label>
+            Servicio
+            <select id="service" name="service" required>
+              <option value="">Cargando servicios...</option>
+            </select>
+          </label>
+          <div class="grid-two">
+            <label>
+              Fecha
+              <input type="date" id="date" name="date" required />
+            </label>
+            <label>
+              Hora disponible
+              <div id="times" class="times-grid">Selecciona servicio y fecha.</div>
+            </label>
+          </div>
+          <button type="submit" class="primary-button">Confirmar cita</button>
+          <div id="feedback" class="feedback"></div>
+        </form>
+      </div>
+    </section>
+    <section class="info-cards">
+      <article class="small-card">
+        <h3>Servicios estructurados</h3>
+        <p>Cada servicio tiene duración fija para evitar solapamientos.</p>
+      </article>
+      <article class="small-card">
+        <h3>Agenda en tiempo real</h3>
+        <p>Solo ves horarios libres al momento de reservar.</p>
+      </article>
+      <article class="small-card">
+        <h3>Correo con calendario</h3>
+        <p>Recibes un .ics para agregar la cita a Google Calendar u Outlook.</p>
+      </article>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

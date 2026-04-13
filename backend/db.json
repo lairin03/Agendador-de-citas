@@ -1,0 +1,50 @@
+{
+  "services": [
+    {
+      "id": "926274ac-7f2a-4fe2-b936-f367a21f065f",
+      "name": "Manicure básica",
+      "duration": 30,
+      "description": "Corte, limado y esmaltado clásico."
+    },
+    {
+      "id": "03c52746-57de-410b-b86b-bb2115d1e5c9",
+      "name": "Uñas acrílicas",
+      "duration": 120,
+      "description": "Aplicación completa de uñas acrílicas."
+    },
+    {
+      "id": "1992c51e-d782-42f2-b9d2-00fc74863c48",
+      "name": "Esmaltado permanente",
+      "duration": 45,
+      "description": "Esmaltado con acabado de larga duración."
+    },
+    {
+      "id": "cfc49ed6-592b-4fba-87ae-7fd00710b0f2",
+      "name": "Alisado",
+      "duration": 120,
+      "description": "Tratamiento de alisado para uñas y cuidado de manos."
+    },
+    {
+      "id": "ccb7c8bf-99a9-4785-a67f-83036aa7e059",
+      "name": "semipermanete",
+      "duration": 60,
+      "description": "ckjdedeedew"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "d1d9b389-22d0-4715-ae37-682610419c8b",
+      "name": "lairin",
+      "email": "delaranslairin9@gmail.com",
+      "service": {
+        "id": "926274ac-7f2a-4fe2-b936-f367a21f065f",
+        "name": "Manicure básica",
+        "duration": 30
+      },
+      "date": "2026-04-09",
+      "startTime": "09:00",
+      "endTime": "09:30",
+      "createdAt": "2026-04-09T03:47:44.937Z"
+    }
+  ]
+}
